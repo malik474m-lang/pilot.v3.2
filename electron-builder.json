@@ -1,0 +1,40 @@
+{
+  "appId": "com.trafficbot.pro",
+  "productName": "TrafficBot Pro",
+  "copyright": "Copyright © 2024",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "build/icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "TrafficBot Pro"
+  },
+  "portable": {
+    "artifactName": "TrafficBot-Pro-Portable.exe"
+  },
+  "extraResources": [
+    {
+      "from": "node_modules/puppeteer/.local-chromium",
+      "to": "chromium",
+      "filter": ["**/*"]
+    }
+  ]
+}

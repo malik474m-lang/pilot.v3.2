@@ -1,0 +1,47 @@
+{
+  "name": "trafficbot-pro",
+  "version": "2.0.0",
+  "description": "TrafficBot Pro — программа для накрутки поискового и поведенческого трафика с поддержкой прокси",
+  "author": "TrafficBot Pro Team",
+  "license": "MIT",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "electron:dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron . --dev\"",
+    "dist": "npm run build && electron-builder --win --config electron-builder.json",
+    "dist:portable": "npm run build && electron-builder --win portable --config electron-builder.json"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "lucide-react": "^1.16.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0",
+    "uuid": "^14.0.0",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "5.1.1",
+    "concurrently": "^9.2.1",
+    "electron": "^41.7.0",
+    "electron-builder": "^26.8.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.2",
+    "vite-plugin-singlefile": "2.3.0",
+    "wait-on": "^9.0.10"
+  },
+  "optionalDependencies": {
+    "puppeteer": "^24.0.0",
+    "node-fetch": "^3.3.0"
+  }
+}
